@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Quest 04 — 過去分詞マスター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e1a;
+  --surface:#1a1830;
+  --surface2:#231f3a;
+  --accent:#00c9a7;
+  --accent2:#fc5c7d;
+  --accent3:#7c5cfc;
+  --green:#2ed573;
+  --red:#ff4757;
+  --text:#f0eeff;
+  --muted:#8b7eb8;
+  --border:rgba(0,201,167,0.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Nunito','Noto Sans JP',sans-serif;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+  padding:16px;
+  -webkit-text-size-adjust:100%;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(124,92,252,0.22), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(0,201,167,0.18), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(252,92,125,0.16), transparent 45%),
+    radial-gradient(circle at 70% 60%, rgba(124,92,252,0.12), transparent 35%);
+  pointer-events:none;
+}
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 28% 65%, #fff, transparent),
+    radial-gradient(1px 1px at 45% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 62% 48%, #fff, transparent),
+    radial-gradient(1px 1px at 78% 28%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 72%, #fff, transparent),
+    radial-gradient(1px 1px at 35% 88%, #fff, transparent),
+    radial-gradient(1px 1px at 8% 78%, #fff, transparent),
+    radial-gradient(1px 1px at 95% 45%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 92%, #fff, transparent);
+  opacity:.35;
+  animation:twinkle 5s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes twinkle{from{opacity:.18}to{opacity:.5}}
+
+.wrap{max-width:760px;margin:0 auto;padding:12px 0 60px}
+.hidden{display:none !important}
+
+/* ===== 共通パーツ ===== */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 10px 40px rgba(0,0,0,.4);
+}
+button{
+  font-family:inherit;
+  color:var(--text);
+  cursor:pointer;
+  border:none;
+  background:none;
+}
+
+/* ===== タイトル画面 ===== */
+.title-badge{
+  display:inline-block;
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.14em;
+  color:var(--accent);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:5px 14px;
+  margin-bottom:14px;
+}
+h1{
+  font-size:2rem;
+  font-weight:900;
+  line-height:1.3;
+  color:var(--accent);
+  margin-bottom:6px;
+}
+h1 .sub{display:block;font-size:1.05rem;color:var(--text);margin-top:6px}
+.lead{color:var(--muted);font-size:.95rem;line-height:1.8;margin-bottom:20px}
+
+.formula{
+  background:var(--surface2);
+  border-left:4px solid var(--accent3);
+  border-radius:12px;
+  padding:16px 18px;
+  margin-bottom:14px;
+}
+.formula .f-title{font-size:.78rem;color:var(--accent3);font-weight:800;letter-spacing:.08em;margin-bottom:8px}
+.formula .f-main{font-size:1.15rem;font-weight:800;color:var(--accent);margin-bottom:8px;line-height:1.5}
+.formula .f-desc{font-size:.9rem;color:var(--text);line-height:1.8}
+.formula .f-ex{font-size:.88rem;color:var(--muted);line-height:1.8;margin-top:8px;border-top:1px dashed rgba(139,126,184,.3);padding-top:8px}
+
+.section-label{font-size:.85rem;font-weight:800;color:var(--muted);margin:24px 0 10px;letter-spacing:.06em}
+
+.level-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.level-btn{
+  display:flex;align-items:center;gap:14px;
+  width:100%;text-align:left;
+  background:var(--surface2);
+  border:2px solid transparent;
+  border-radius:14px;
+  padding:14px 16px;
+  color:var(--text);
+  transition:.2s;
+}
+.level-btn:hover{border-color:var(--border);transform:translateY(-2px)}
+.level-btn.active{border-color:var(--accent);background:rgba(0,201,167,.12)}
+.level-btn .emo{font-size:1.6rem}
+.level-btn .lv-name{font-weight:800;font-size:1rem;color:var(--text)}
+.level-btn .lv-desc{font-size:.8rem;color:var(--muted);margin-top:3px}
+.level-btn .lv-best{margin-left:auto;font-size:.78rem;color:var(--accent);font-weight:800;text-align:right;white-space:nowrap}
+
+.life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.life-btn{
+  background:var(--surface2);
+  border:2px solid transparent;
+  border-radius:14px;
+  padding:14px 8px;
+  text-align:center;
+  color:var(--text);
+  transition:.2s;
+}
+.life-btn:hover{border-color:var(--border)}
+.life-btn.active{border-color:var(--accent2);background:rgba(252,92,125,.12)}
+.life-btn .hearts{font-size:1.1rem;letter-spacing:-2px}
+.life-btn .l-name{font-size:.78rem;color:var(--muted);margin-top:6px;font-weight:700}
+
+.start-btn{
+  display:block;width:100%;
+  margin-top:26px;
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#0f0e1a;
+  font-size:1.15rem;font-weight:900;
+  padding:18px;
+  border-radius:16px;
+  transition:.2s;
+  box-shadow:0 8px 24px rgba(0,201,167,.25);
+}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,201,167,.4)}
+
+/* ===== クイズ画面 ===== */
+.hud{
+  display:flex;flex-wrap:wrap;gap:10px;
+  align-items:center;justify-content:space-between;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px 16px;
+  margin-bottom:14px;
+}
+.hud .stat{text-align:center;flex:1;min-width:64px}
+.hud .stat .k{font-size:.68rem;color:var(--muted);font-weight:700;letter-spacing:.05em}
+.hud .stat .v{font-size:1.15rem;font-weight:900;color:var(--accent)}
+.hud .stat .v.pink{color:var(--accent2)}
+.hud .stat .v.purple{color:var(--accent3)}
+.hud .lives{font-size:1.15rem;letter-spacing:-1px}
+
+.bar{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent3));transition:width .4s ease}
+
+.qtype{
+  display:inline-block;
+  font-size:.74rem;font-weight:800;
+  color:var(--accent3);
+  background:rgba(124,92,252,.15);
+  border-radius:999px;
+  padding:5px 13px;
+  margin-bottom:14px;
+}
+.qtext{
+  font-size:1.25rem;font-weight:700;line-height:1.9;
+  white-space:pre-wrap;
+  margin-bottom:14px;
+}
+.hint{
+  font-size:.88rem;color:var(--muted);
+  background:var(--surface2);
+  border-radius:10px;
+  padding:10px 14px;
+  line-height:1.7;
+  margin-bottom:18px;
+}
+.options{display:grid;gap:10px}
+.opt{
+  width:100%;text-align:left;
+  background:var(--surface2);
+  border:2px solid transparent;
+  border-radius:14px;
+  padding:15px 16px;
+  font-size:1.02rem;font-weight:700;
+  color:var(--text);
+  line-height:1.6;
+  white-space:pre-wrap;
+  transition:.15s;
+}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(3px)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--green);background:rgba(46,213,115,.16);color:var(--text)}
+.opt.wrong{border-color:var(--red);background:rgba(255,71,87,.16);color:var(--text)}
+.opt .mark{float:right;font-size:1.1rem}
+
+.feedback{
+  margin-top:18px;
+  border-radius:14px;
+  padding:16px 18px;
+  border:1px solid var(--border);
+  background:var(--surface2);
+  animation:pop .25s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.feedback .fb-head{font-size:1.1rem;font-weight:900;margin-bottom:8px}
+.feedback.ok .fb-head{color:var(--green)}
+.feedback.ng .fb-head{color:var(--red)}
+.feedback .fb-body{font-size:.94rem;line-height:1.9;color:var(--text)}
+.feedback .fb-full{
+  margin-top:10px;padding-top:10px;
+  border-top:1px dashed rgba(139,126,184,.35);
+  font-size:.9rem;color:var(--muted);line-height:1.8;white-space:pre-wrap;
+}
+.next-btn{
+  display:block;width:100%;margin-top:16px;
+  background:linear-gradient(135deg,var(--accent3),var(--accent2));
+  color:#fff;font-size:1.05rem;font-weight:900;
+  padding:16px;border-radius:14px;transition:.2s;
+}
+.next-btn:hover{transform:translateY(-2px)}
+
+/* ===== 結果画面 ===== */
+.center{text-align:center}
+.grade{font-size:5rem;font-weight:900;line-height:1;margin:6px 0}
+.grade.s{color:#ffd93d}
+.grade.a{color:var(--accent)}
+.grade.b{color:var(--accent3)}
+.grade.c{color:var(--accent2)}
+.result-msg{font-size:1.05rem;font-weight:700;margin-bottom:18px;line-height:1.7}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.result-stats .rs{background:var(--surface2);border-radius:14px;padding:14px 6px}
+.result-stats .rs .k{font-size:.7rem;color:var(--muted);font-weight:700}
+.result-stats .rs .v{font-size:1.35rem;font-weight:900;color:var(--accent);margin-top:4px}
+.newbest{
+  display:inline-block;background:rgba(255,217,61,.15);
+  color:#ffd93d;font-weight:900;font-size:.85rem;
+  border-radius:999px;padding:6px 16px;margin-bottom:14px;
+}
+.review{text-align:left;display:grid;gap:8px;margin-top:8px}
+.rv{
+  background:var(--surface2);border-radius:12px;padding:12px 14px;
+  border-left:4px solid var(--green);
+}
+.rv.ng{border-left-color:var(--red)}
+.rv .rv-q{font-size:.9rem;font-weight:700;line-height:1.7;white-space:pre-wrap}
+.rv .rv-a{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7;white-space:pre-wrap}
+.sub-btn{
+  display:block;width:100%;margin-top:10px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text);
+  font-size:1rem;font-weight:800;
+  padding:15px;border-radius:14px;transition:.2s;
+}
+.sub-btn:hover{background:rgba(0,201,167,.12)}
+
+.gameover-emo{font-size:4.5rem;margin-bottom:10px;animation:shake .6s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.gameover-title{font-size:1.9rem;font-weight:900;color:var(--red);margin-bottom:10px}
+
+@media (max-width:480px){
+  h1{font-size:1.6rem}
+  .qtext{font-size:1.1rem}
+  .opt{font-size:.95rem;padding:13px 14px}
+  .grade{font-size:4rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ 1. タイトル画面 ============ -->
+<div id="titleScreen">
+  <div class="card">
+    <div class="title-badge">GRAMMAR QUEST 04</div>
+    <h1>過去分詞マスター
+      <span class="sub">〜 -ed / -en のカタチを使いこなせ！ 〜</span>
+    </h1>
+    <p class="lead">過去分詞は「〜される・〜された」を表すカタチ。<br>受動態と名詞の説明の2つで大かつやく。<br>10問ノックで、カタチと使い方を一気にマスターしよう🚀</p>
+
+    <div class="formula">
+      <div class="f-title">FORMULA 1 ─ 過去分詞のカタチ</div>
+      <div class="f-main">動詞の原形 → 過去形 → <span style="color:var(--accent2)">過去分詞</span></div>
+      <div class="f-desc">規則動詞は <b>-ed</b>（play - played - played）。<br>不規則動詞は1つずつおぼえる（write - wrote - <b>written</b>）。</div>
+      <div class="f-ex">eat - ate - <b>eaten</b> ／ see - saw - <b>seen</b> ／ go - went - <b>gone</b><br>make - made - <b>made</b> ／ read - read - <b>read</b></div>
+    </div>
+
+    <div class="formula">
+      <div class="f-title">FORMULA 2 ─ 過去分詞の2つの使い道</div>
+      <div class="f-main">be動詞 + 過去分詞 ／ 名詞 + 過去分詞</div>
+      <div class="f-desc">① <b>受動態</b>「〜される・〜された」<br>② <b>名詞を説明する</b>「〜された○○」<br>　1語なら名詞の<b>前</b>、語句がつけば名詞の<b>うしろ</b>。</div>
+      <div class="f-ex">① This book was <b>written</b> by Soseki.（この本は漱石によって書かれました）<br>② a <b>broken</b> window（こわれた窓）<br>② a letter <b>written</b> in English（英語で書かれた手紙）</div>
+    </div>
+
+    <div class="section-label">🎯 レベルをえらぼう</div>
+    <div class="level-grid" id="levelGrid"></div>
+
+    <div class="section-label">❤️ ライフをえらぼう</div>
+    <div class="life-grid" id="lifeGrid"></div>
+
+    <button class="start-btn" id="startBtn">クエスト開始 🚀</button>
+  </div>
+</div>
+
+<!-- ============ 2. クイズ画面 ============ -->
+<div id="quizScreen" class="hidden">
+  <div class="hud">
+    <div class="stat"><div class="k">SCORE</div><div class="v" id="hudScore">0</div></div>
+    <div class="stat"><div class="k">連続正解</div><div class="v pink" id="hudStreak">0</div></div>
+    <div class="stat"><div class="k">正解率</div><div class="v purple" id="hudRate">-</div></div>
+    <div class="stat"><div class="k">LIFE</div><div class="lives" id="hudLives">❤️❤️❤️</div></div>
+  </div>
+  <div class="bar"><i id="progBar"></i></div>
+  <div class="card">
+    <div style="font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:8px">
+      Q<span id="qNum">1</span> / <span id="qTotal">10</span>
+    </div>
+    <div class="qtype" id="qType"></div>
+    <div class="qtext" id="qText"></div>
+    <div class="hint" id="qHint"></div>
+    <div class="options" id="optionArea"></div>
+    <div id="feedbackArea"></div>
+    <button class="next-btn hidden" id="nextBtn">次の問題へ →</button>
+  </div>
+</div>
+
+<!-- ============ 3. ゲームオーバー画面 ============ -->
+<div id="gameoverScreen" class="hidden">
+  <div class="card center">
+    <div class="gameover-emo">💀</div>
+    <div class="gameover-title">GAME OVER</div>
+    <p style="color:var(--muted);line-height:1.9;margin-bottom:18px">ライフがなくなってしまった…<br>でも、まちがえた問題こそ最高の教材だ。<br>もう一度チャレンジしよう！</p>
+    <div class="result-stats">
+      <div class="rs"><div class="k">SCORE</div><div class="v" id="goScore">0</div></div>
+      <div class="rs"><div class="k">正解数</div><div class="v" id="goCorrect">0</div></div>
+      <div class="rs"><div class="k">到達</div><div class="v" id="goReach">0</div></div>
+    </div>
+    <div id="goReview" class="review"></div>
+    <button class="sub-btn" id="goRetryBtn">同じレベルでリトライ 🔄</button>
+    <button class="sub-btn" id="goTitleBtn">タイトルへもどる 🏠</button>
+  </div>
+</div>
+
+<!-- ============ 4. リザルト画面 ============ -->
+<div id="resultScreen" class="hidden">
+  <div class="card center">
+    <div style="font-size:.8rem;color:var(--muted);font-weight:800;letter-spacing:.1em">QUEST CLEAR!</div>
+    <div class="grade" id="gradeText">S</div>
+    <div class="result-msg" id="resultMsg"></div>
+    <div id="newBestBox"></div>
+    <div class="result-stats">
+      <div class="rs"><div class="k">SCORE</div><div class="v" id="rsScore">0</div></div>
+      <div class="rs"><div class="k">正解数</div><div class="v" id="rsCorrect">0</div></div>
+      <div class="rs"><div class="k">最大連続</div><div class="v" id="rsStreak">0</div></div>
+    </div>
+    <div style="font-size:.85rem;color:var(--muted);font-weight:800;text-align:left;margin:18px 0 4px">📋 問題別の結果</div>
+    <div id="review" class="review"></div>
+    <button class="sub-btn" id="retryBtn">同じレベルでもう一度 🔄</button>
+    <button class="sub-btn" id="titleBtn">タイトルへもどる 🏠</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+/* ============================================================
+   Grammar Quest 04 — 過去分詞マスター
+   ============================================================ */
+
+const STORAGE_PREFIX = 'gq_pp_';
+
+/* ---------- 問題プール ---------- */
+const POOL = {
+  1: [
+    { type:'空欄を埋めよう', q:'This book was _____ by Soseki.', hint:'write の過去分詞。be動詞のうしろは過去分詞。',
+      options:['written','wrote','write','writing'], answer:0,
+      explanation:'write - wrote - written。was written で「書かれた」。',
+      full:'This book was written by Soseki.\n（この本は漱石によって書かれました。）' },
+    { type:'空欄を埋めよう', q:'English is _____ in many countries.', hint:'speak の過去分詞。「話されている」。',
+      options:['spoken','spoke','speak','speaking'], answer:0,
+      explanation:'speak - spoke - spoken。is spoken で「話されている」。',
+      full:'English is spoken in many countries.\n（英語は多くの国で話されています。）' },
+    { type:'空欄を埋めよう', q:'This picture was _____ by my father.', hint:'take の過去分詞。写真は「撮られる」もの。',
+      options:['taken','took','take','taking'], answer:0,
+      explanation:'take - took - taken。was taken で「撮られた」。',
+      full:'This picture was taken by my father.\n（この写真は父によって撮られました。）' },
+    { type:'空欄を埋めよう', q:'The window was _____ by the ball.', hint:'break の過去分詞。broke ではないよ。',
+      options:['broken','broke','break','breaking'], answer:0,
+      explanation:'break - broke - broken。was broken で「こわされた」。',
+      full:'The window was broken by the ball.\n（その窓はボールでこわされました。）' },
+    { type:'空欄を埋めよう', q:'This desk was _____ in Japan.', hint:'make の過去分詞。過去形と同じ形。',
+      options:['made','make','making','maked'], answer:0,
+      explanation:'make - made - made。maked という形はありません。',
+      full:'This desk was made in Japan.\n（この机は日本で作られました。）' },
+    { type:'空欄を埋めよう', q:'This room is _____ every day.', hint:'clean は規則動詞。-ed をつけるだけ。',
+      options:['cleaned','clean','cleaning','cleans'], answer:0,
+      explanation:'clean - cleaned - cleaned。is cleaned で「そうじされる」。',
+      full:'This room is cleaned every day.\n（この部屋は毎日そうじされます。）' },
+    { type:'空欄を埋めよう', q:'This temple was _____ 500 years ago.', hint:'build の過去分詞。「建てられた」。',
+      options:['built','build','builded','building'], answer:0,
+      explanation:'build - built - built。builded という形はありません。',
+      full:'This temple was built 500 years ago.\n（この寺は500年前に建てられました。）' },
+    { type:'空欄を埋めよう', q:'This song was _____ by a famous singer.', hint:'sing の過去分詞。sang ではないよ。',
+      options:['sung','sang','sing','singing'], answer:0,
+      explanation:'sing - sang - sung。was sung で「歌われた」。',
+      full:'This song was sung by a famous singer.\n（この歌は有名な歌手によって歌われました。）' },
+    { type:'空欄を埋めよう', q:'This book is _____ by many students.', hint:'read の過去分詞は形が変わりません。',
+      options:['read','readed','reading','reads'], answer:0,
+      explanation:'read - read - read。つづりは同じですが、過去分詞は「レッド」と発音します。',
+      full:'This book is read by many students.\n（この本は多くの生徒に読まれています。）' },
+    { type:'空欄を埋めよう', q:'This bag was _____ to me by my aunt.', hint:'give の過去分詞。gave ではないよ。',
+      options:['given','gave','give','giving'], answer:0,
+      explanation:'give - gave - given。was given で「与えられた」。',
+      full:'This bag was given to me by my aunt.\n（このかばんはおばから私に与えられました。）' },
+    { type:'空欄を埋めよう', q:'The cake was _____ by my brother.', hint:'eat の過去分詞。ate ではないよ。',
+      options:['eaten','ate','eat','eating'], answer:0,
+      explanation:'eat - ate - eaten。was eaten で「食べられた」。',
+      full:'The cake was eaten by my brother.\n（そのケーキは弟に食べられました。）' },
+    { type:'空欄を埋めよう', q:'This car is _____ by my sister.', hint:'use は規則動詞。e があるので d だけ。',
+      options:['used','use','using','uses'], answer:0,
+      explanation:'use - used - used。is used で「使われている」。',
+      full:'This car is used by my sister.\n（この車は姉に使われています。）' },
+    { type:'空欄を埋めよう', q:'Soccer is _____ all over the world.', hint:'play は規則動詞。',
+      options:['played','play','playing','plays'], answer:0,
+      explanation:'play - played - played。is played で「行われている」。',
+      full:'Soccer is played all over the world.\n（サッカーは世界中で行われています。）' },
+    { type:'空欄を埋めよう', q:'His name is _____ to everyone in this town.', hint:'know の過去分詞。knew ではないよ。',
+      options:['known','knew','know','knowing'], answer:0,
+      explanation:'know - knew - known。is known to 〜 で「〜に知られている」。',
+      full:'His name is known to everyone in this town.\n（彼の名前はこの町のみんなに知られています。）' },
+    { type:'日本語訳を選ぼう', q:'This room is cleaned every day.', hint:'be動詞 + 過去分詞 は「〜される」。',
+      options:['この部屋は毎日そうじされます。','この部屋を毎日そうじします。','この部屋は毎日きれいです。','この部屋を毎日そうじしました。'], answer:0,
+      explanation:'is cleaned は「そうじされる」。「する」ではなく「される」側です。',
+      full:'This room is cleaned every day.\n（この部屋は毎日そうじされます。）' },
+    { type:'日本語訳を選ぼう', q:'The window was broken.', hint:'was + 過去分詞 は「〜された」。',
+      options:['その窓はこわされました。','その窓をこわしました。','その窓はこわれやすい。','その窓をこわすつもりです。'], answer:0,
+      explanation:'was broken で「こわされた」。だれがこわしたかは言っていません。',
+      full:'The window was broken.\n（その窓はこわされました。）' },
+    { type:'正しい形を選ぼう', q:'つぎのうち、変化が正しいものはどれ？', hint:'「する」の変化を思い出そう。',
+      options:['do - did - done','do - did - did','do - done - did','do - doed - doed'], answer:0,
+      explanation:'do - did - done。過去形 did と過去分詞 done を区別しよう。',
+      full:'This work is done by robots.\n（この仕事はロボットによって行われます。）' },
+    { type:'正しい形を選ぼう', q:'つぎのうち、変化が正しいものはどれ？', hint:'「食べる」の変化を思い出そう。',
+      options:['eat - ate - eaten','eat - eat - ate','eat - ate - ate','eat - eated - eated'], answer:0,
+      explanation:'eat - ate - eaten。過去形は ate、過去分詞は eaten です。',
+      full:'Natto is eaten in Japan.\n（納豆は日本で食べられています。）' },
+    { type:'正しい形を選ぼう', q:'つぎのうち、変化が正しいものはどれ？', hint:'「見る」の変化を思い出そう。',
+      options:['see - saw - seen','see - saw - saw','see - seen - saw','see - seed - seed'], answer:0,
+      explanation:'see - saw - seen。過去形 saw と過去分詞 seen をまちがえやすいので注意。',
+      full:'Mt. Fuji is seen from here.\n（ここから富士山が見えます。）' },
+    { type:'正しい形を選ぼう', q:'つぎのうち、変化が正しいものはどれ？', hint:'「こわす」の変化を思い出そう。',
+      options:['break - broke - broken','break - broke - broke','break - broken - broke','break - breaked - breaked'], answer:0,
+      explanation:'break - broke - broken。受動態では broken を使います。',
+      full:'The cup was broken by the cat.\n（そのカップはネコにこわされました。）' }
+  ],
+
+  2: [
+    { type:'誤りを選ぼう', q:'つぎの文には1か所まちがいがあります。\nThe door was broke by Tom.', hint:'be動詞のうしろは過去形？ 過去分詞？',
+      options:['broke → broken','was → is','by → for','The → A'], answer:0,
+      explanation:'受動態は「be動詞＋過去分詞」。broke は過去形なので broken にします。',
+      full:'The door was broken by Tom.\n（そのドアはトムによってこわされました。）' },
+    { type:'正しい文を選ぼう', q:'「これは英語で書かれた本です。」', hint:'名詞のうしろから過去分詞で説明する形。',
+      options:['This is a book written in English.','This is a book writing in English.','This is a book wrote in English.','This is a book write in English.'], answer:0,
+      explanation:'a book written in English で「英語で書かれた本」。過去分詞が名詞をうしろから説明します。',
+      full:'This is a book written in English.\n（これは英語で書かれた本です。）' },
+    { type:'空欄を埋めよう', q:'Look at the car _____ over there.', hint:'車は「止められている」もの。',
+      options:['parked','parking','park','parks'], answer:0,
+      explanation:'the car parked over there で「あそこに止められている車」。',
+      full:'Look at the car parked over there.\n（あそこに止められている車を見て。）' },
+    { type:'正しい文を選ぼう', q:'「この寺は100年前に建てられました。」', hint:'過去の受動態は was/were + 過去分詞。',
+      options:['This temple was built 100 years ago.','This temple is built 100 years ago.','This temple was build 100 years ago.','This temple built 100 years ago.'], answer:0,
+      explanation:'100 years ago があるので過去。was built が正解です。',
+      full:'This temple was built 100 years ago.\n（この寺は100年前に建てられました。）' },
+    { type:'空欄を埋めよう', q:'The letter _____ by Tom was very long.', hint:'手紙は「書かれる」もの。',
+      options:['written','writing','wrote','write'], answer:0,
+      explanation:'The letter written by Tom で「トムによって書かれた手紙」。',
+      full:'The letter written by Tom was very long.\n（トムによって書かれた手紙はとても長かった。）' },
+    { type:'be動詞をえらぼう', q:'These cars _____ made in Germany.', hint:'主語は These cars。単数？ 複数？',
+      options:['are','is','was','does'], answer:0,
+      explanation:'主語 These cars は複数なので are。are made で「作られている」。',
+      full:'These cars are made in Germany.\n（これらの車はドイツで作られています。）' },
+    { type:'正しい文を選ぼう', q:'「私はこわれた自転車を持っています。」', hint:'「こわれた」は過去分詞1語。名詞の前におく。',
+      options:['I have a broken bike.','I have a breaking bike.','I have a broke bike.','I have a break bike.'], answer:0,
+      explanation:'過去分詞1語で説明するときは名詞の前。a broken bike で「こわれた自転車」。',
+      full:'I have a broken bike.\n（私はこわれた自転車を持っています。）' },
+    { type:'空欄を埋めよう', q:'The song _____ by her is very popular.', hint:'歌は「歌われる」もの。',
+      options:['sung','singing','sang','sing'], answer:0,
+      explanation:'The song sung by her で「彼女によって歌われた歌」。',
+      full:'The song sung by her is very popular.\n（彼女が歌ったその歌はとても人気があります。）' },
+    { type:'語順を選ぼう', q:'「その写真はだれによって撮られましたか。」', hint:'疑問文でも be動詞 + 過去分詞は変わらない。',
+      options:['Who was this picture taken by?','Who did this picture take by?','Who was this picture took by?','Who this picture was taken by?'], answer:0,
+      explanation:'受動態の疑問文は be動詞を前に出します。過去分詞 taken はそのまま。',
+      full:'Who was this picture taken by?\n（その写真はだれによって撮られましたか。）' },
+    { type:'正しい文を選ぼう', q:'「ここでは英語は話されていません。」', hint:'受動態の否定は be動詞 + not + 過去分詞。',
+      options:['English is not spoken here.','English does not speak here.','English is not speaking here.','English not is spoken here.'], answer:0,
+      explanation:'受動態の否定文は be動詞のうしろに not を置きます。',
+      full:'English is not spoken here.\n（ここでは英語は話されていません。）' },
+    { type:'空欄を埋めよう', q:'The boy _____ Ken is my classmate.', hint:'「ケンとよばれている少年」。call の過去分詞。',
+      options:['called','calling','call','calls'], answer:0,
+      explanation:'the boy called Ken で「ケンとよばれている少年」。',
+      full:'The boy called Ken is my classmate.\n（ケンとよばれている少年は私のクラスメイトです。）' },
+    { type:'誤りを選ぼう', q:'つぎの文には1か所まちがいがあります。\nThis bag is make in Italy.', hint:'be動詞のうしろの形をチェック。',
+      options:['make → made','is → are','in → at','This → These'], answer:0,
+      explanation:'be動詞のうしろは過去分詞。make - made - made なので is made。',
+      full:'This bag is made in Italy.\n（このかばんはイタリアで作られています。）' },
+    { type:'過去形 vs 過去分詞', q:'He _____ the window yesterday.', hint:'「彼が」こわした。する側？ される側？',
+      options:['broke','broken','is broken','was broken'], answer:0,
+      explanation:'主語 He がこわした側なので、ふつうの過去形 broke。過去分詞は使いません。',
+      full:'He broke the window yesterday.\n（彼はきのう窓をこわしました。）' },
+    { type:'空欄を埋めよう', q:'I want to eat a _____ egg.', hint:'卵は「ゆでられる」もの。boil の過去分詞。',
+      options:['boiled','boiling','boil','boils'], answer:0,
+      explanation:'a boiled egg で「ゆで卵」。過去分詞が名詞を前から説明しています。',
+      full:'I want to eat a boiled egg.\n（私はゆで卵が食べたい。）' },
+    { type:'正しい文を選ぼう', q:'「これは母が作ったケーキです。」', hint:'ケーキは「作られた」もの。',
+      options:['This is a cake made by my mother.','This is a cake making by my mother.','This is a cake make by my mother.','This is a cake made my mother.'], answer:0,
+      explanation:'a cake made by my mother で「母によって作られたケーキ」。',
+      full:'This is a cake made by my mother.\n（これは母が作ったケーキです。）' },
+    { type:'空欄を埋めよう', q:'These are the pictures _____ in Hokkaido.', hint:'写真は「撮られた」もの。',
+      options:['taken','taking','took','take'], answer:0,
+      explanation:'the pictures taken in Hokkaido で「北海道で撮られた写真」。',
+      full:'These are the pictures taken in Hokkaido.\n（これらは北海道で撮られた写真です。）' },
+    { type:'空欄を埋めよう', q:'This tower _____ by many people every year.', hint:'タワーは「訪れられる」側。主語は単数。',
+      options:['is visited','is visiting','visits','visit'], answer:0,
+      explanation:'タワーは訪れられる側なので受動態 is visited。',
+      full:'This tower is visited by many people every year.\n（このタワーは毎年多くの人に訪れられています。）' },
+    { type:'誤りを選ぼう', q:'つぎの文には1か所まちがいがあります。\nThis song was sang by my sister.', hint:'sing の3つの形を思い出そう。',
+      options:['sang → sung','was → is','by → with','song → songs'], answer:0,
+      explanation:'sing - sang - sung。sang は過去形なので、受動態では sung を使います。',
+      full:'This song was sung by my sister.\n（この歌は姉によって歌われました。）' },
+    { type:'語順を選ぼう', q:'「その手紙は英語で書かれていましたか。」', hint:'受動態の疑問文は be動詞を文のはじめへ。',
+      options:['Was the letter written in English?','Did the letter write in English?','Was the letter wrote in English?','The letter was written in English?'], answer:0,
+      explanation:'受動態の疑問文は「be動詞＋主語＋過去分詞〜?」の形になります。',
+      full:'Was the letter written in English?\n（その手紙は英語で書かれていましたか。）' },
+    { type:'空欄を埋めよう', q:'The language _____ in Brazil is Portuguese.', hint:'ことばは「話される」もの。名詞のうしろから説明。',
+      options:['spoken','speaking','spoke','speak'], answer:0,
+      explanation:'The language spoken in Brazil で「ブラジルで話されていることば」。',
+      full:'The language spoken in Brazil is Portuguese.\n（ブラジルで話されていることばはポルトガル語です。）' }
+  ],
+
+  3: [
+    { type:'ひっかけ問題', q:'The boy _____ the guitar is my brother.', hint:'少年はギターを「弾かれる」？ それとも「弾いている」？',
+      options:['playing','played','play','plays'], answer:0,
+      explanation:'少年は自分で弾いている側。「〜している○○」は現在分詞 playing。過去分詞ではありません。',
+      full:'The boy playing the guitar is my brother.\n（ギターを弾いている少年は私の兄です。）' },
+    { type:'現在分詞 vs 過去分詞', q:'The girl _____ Yuki is running in the park.', hint:'少女は「ユキとよばれる」側。',
+      options:['called','calling','calls','call'], answer:0,
+      explanation:'「ユキとよばれている少女」なので過去分詞 called。calling だと「ユキを呼んでいる少女」になります。',
+      full:'The girl called Yuki is running in the park.\n（ユキとよばれている少女が公園を走っています。）' },
+    { type:'ひっかけ問題', q:'The man _____ a letter over there is my father.', hint:'男性は手紙を「書かれる」？「書いている」？',
+      options:['writing','written','wrote','write'], answer:0,
+      explanation:'男性は書いている側なので現在分詞 writing。written だと「書かれた男性」になってしまいます。',
+      full:'The man writing a letter over there is my father.\n（あそこで手紙を書いている男性は私の父です。）' },
+    { type:'exciting vs excited', q:'The game was very _____, so I was very _____.', hint:'ものは「〜させる側」、人は「〜させられる側」。',
+      options:['exciting / excited','excited / exciting','exciting / exciting','excited / excited'], answer:0,
+      explanation:'試合は人をわくわく「させる」ので exciting、私はわくわく「させられた」ので excited。',
+      full:'The game was very exciting, so I was very excited.\n（試合はとてもわくわくするもので、私はとても興奮しました。）' },
+    { type:'boring vs bored', q:'The class was so _____ that the students looked _____.', hint:'授業は「退屈させる」もの、生徒は「退屈させられる」側。',
+      options:['boring / bored','bored / boring','boring / boring','bored / bored'], answer:0,
+      explanation:'ものには -ing、人の気持ちには過去分詞（-ed）。boring な授業 → bored な生徒。',
+      full:'The class was so boring that the students looked bored.\n（授業がとても退屈だったので、生徒は退屈そうに見えました。）' },
+    { type:'文意判断', q:'The window was broken. のように by 〜 がない受動態は、どんなときに使う？', hint:'受動態は「する人」を言わなくてよいのが便利。',
+      options:['だれがしたか分からない、または言う必要がないとき','必ずだれがしたか分かっているとき','未来のことを表すとき','命令するとき'], answer:0,
+      explanation:'受動態は動作をした人を言わずにすませられます。分からない・重要でないときは by 〜 を省きます。',
+      full:'The window was broken.\n（その窓はこわされました。＝だれがこわしたかは言っていない）' },
+    { type:'状態 vs 動作', q:'「その窓は（今）こわれています。」を表す文はどれ？', hint:'今の状態を表すのは現在形の受動態。',
+      options:['The window is broken.','The window was broken.','The window breaks.','The window is breaking.'], answer:0,
+      explanation:'is broken は「今こわれている状態」。was broken は「こわされた（過去の動作）」を表します。',
+      full:'The window is broken.\n（その窓はこわれています。）' },
+    { type:'ひっかけ問題', q:'Look at the _____ leaves on the ground.', hint:'fall は「落ちる」。自分で落ちる動詞。',
+      options:['fallen','falling','felled','fall'], answer:0,
+      explanation:'fall - fell - fallen。fallen leaves は「落ちてしまった葉＝落ち葉」。受け身ではなく「し終わった状態」を表す使い方です。',
+      full:'Look at the fallen leaves on the ground.\n（地面の落ち葉を見て。）' },
+    { type:'made of vs made from', q:'Wine is made _____ grapes.', hint:'見た目で材料が分かるか、分からないか。',
+      options:['from','of','in','by'], answer:0,
+      explanation:'材料が変化して見た目で分からないときは made from。木の机のように見た目で分かるときは made of。',
+      full:'Wine is made from grapes.\n（ワインはぶどうから作られます。）' },
+    { type:'決まった言い方', q:'I was surprised _____ the news.', hint:'受動態でも by とはかぎらない。',
+      options:['at','by','for','to'], answer:0,
+      explanation:'be surprised at 〜 で「〜におどろく」。be interested in、be covered with なども by を使いません。',
+      full:'I was surprised at the news.\n（私はその知らせにおどろきました。）' },
+    { type:'決まった言い方', q:'The mountain is covered _____ snow.', hint:'be covered のあとにくる前置詞は？',
+      options:['with','by','of','from'], answer:0,
+      explanation:'be covered with 〜 で「〜におおわれている」。これも by を使わない決まった言い方です。',
+      full:'The mountain is covered with snow.\n（その山は雪におおわれています。）' },
+    { type:'決まった言い方', q:'He is well _____ as a soccer player in Japan.', hint:'「知られている」。know の過去分詞。',
+      options:['known','knowing','knew','know'], answer:0,
+      explanation:'be known as 〜 で「〜として知られている」。be known to 〜 なら「〜に知られている」。',
+      full:'He is well known as a soccer player in Japan.\n（彼は日本でサッカー選手としてよく知られています。）' },
+    { type:'使役の表現', q:'I had my hair _____ yesterday.', hint:'髪は自分で切った？ 切ってもらった？',
+      options:['cut','cutting','to cut','cuts'], answer:0,
+      explanation:'have + もの + 過去分詞 で「〜してもらう」。cut - cut - cut なので形は cut のまま。',
+      full:'I had my hair cut yesterday.\n（私はきのう髪を切ってもらいました。）' },
+    { type:'知覚動詞', q:'I heard my name _____ in the next room.', hint:'名前は「よばれる」側。',
+      options:['called','calling','call','to call'], answer:0,
+      explanation:'hear + もの + 過去分詞 で「〜が…されるのが聞こえる」。名前はよばれる側なので called。',
+      full:'I heard my name called in the next room.\n（となりの部屋で自分の名前がよばれるのが聞こえました。）' },
+    { type:'語順を選ぼう', q:'「私は中古車を買いました。」を正しく表す文は？', hint:'過去分詞1語は名詞の前。',
+      options:['I bought a used car.','I bought a car used.','I bought a using car.','I bought used a car.'], answer:0,
+      explanation:'過去分詞1語は名詞の前におきます。used car で「使われた車＝中古車」。',
+      full:'I bought a used car.\n（私は中古車を買いました。）' },
+    { type:'語順を選ぼう', q:'「彼に使われていた車は古かった。」を正しく表す文は？', hint:'by him という語句がつくと、置く場所が変わる。',
+      options:['The car used by him was old.','The used by him car was old.','The car using by him was old.','The car use by him was old.'], answer:0,
+      explanation:'過去分詞に語句がつくときは、名詞のうしろから説明します。',
+      full:'The car used by him was old.\n（彼に使われていた車は古かった。）' },
+    { type:'ひっかけ問題', q:'This is a book _____ students all over the world.', hint:'空所のあとに by がないことに注目。',
+      options:['read by','read','reading','reads'], answer:0,
+      explanation:'「〜に読まれている本」。動作をする人を示すときは過去分詞のあとに by が必要です。',
+      full:'This is a book read by students all over the world.\n（これは世界中の生徒に読まれている本です。）' },
+    { type:'空欄を埋めよう', q:'The _____ bike was found near the station.', hint:'steal（ぬすむ）の過去分詞。',
+      options:['stolen','stealing','stole','steal'], answer:0,
+      explanation:'steal - stole - stolen。the stolen bike で「ぬすまれた自転車」。',
+      full:'The stolen bike was found near the station.\n（ぬすまれた自転車は駅の近くで見つかりました。）' },
+    { type:'ひっかけ問題', q:'I want to improve my _____ English.', hint:'「話されることば＝話しことば」。',
+      options:['spoken','speaking','speak','spoke'], answer:0,
+      explanation:'spoken English で「話しことばの英語」。written English なら「書きことばの英語」。',
+      full:'I want to improve my spoken English.\n（私は話す英語を上達させたい。）' },
+    { type:'超ひっかけ', q:'_____ in easy English, this book is popular among students.', hint:'文のはじめに分詞。主語 this book は「書かれる」側。',
+      options:['Written','Writing','Wrote','To write'], answer:0,
+      explanation:'文頭の過去分詞は「〜されて」という意味を加えます。Written in easy English = Because it is written in easy English。',
+      full:'Written in easy English, this book is popular among students.\n（やさしい英語で書かれているので、この本は生徒に人気があります。）' }
+  ]
+};
+
+const LEVEL_INFO = [
+  { lv:1, emo:'🌱', name:'Level 1 ── 基本', desc:'過去分詞のカタチをおぼえよう' },
+  { lv:2, emo:'🌿', name:'Level 2 ── 応用', desc:'3つの使い道を使い分けよう' },
+  { lv:3, emo:'🔥', name:'Level 3 ── 超難問', desc:'ひっかけ・ニュアンスに挑戦' }
+];
+const LIFE_INFO = [
+  { n:3, hearts:'❤️❤️❤️', name:'かんたん' },
+  { n:2, hearts:'❤️❤️',   name:'ふつう' },
+  { n:1, hearts:'❤️',     name:'むずかしい' }
+];
+
+/* ---------- 状態 ---------- */
+let selectedLevel = 1;
+let selectedLives = 3;
+let questions = [];
+let current = 0;
+let score = 0;
+let lives = 3;
+let maxLives = 3;
+let streak = 0;
+let maxStreak = 0;
+let correctCount = 0;
+let answeredCount = 0;
+let log = [];
+
+/* ---------- ユーティリティ ---------- */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function bestKey(lv){ return STORAGE_PREFIX + 'lv' + lv; }
+function getBest(lv){
+  try { return parseInt(localStorage.getItem(bestKey(lv)) || '0', 10) || 0; }
+  catch(e){ return 0; }
+}
+function setBest(lv,v){
+  try { localStorage.setItem(bestKey(lv), String(v)); } catch(e){}
+}
+function show(id){
+  ['titleScreen','quizScreen','gameoverScreen','resultScreen'].forEach(s=>{
+    document.getElementById(s).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- タイトル画面の構築 ---------- */
+function buildTitle(){
+  const lg = document.getElementById('levelGrid');
+  lg.innerHTML = '';
+  LEVEL_INFO.forEach(info=>{
+    const b = document.createElement('button');
+    b.className = 'level-btn' + (info.lv===selectedLevel ? ' active' : '');
+    b.innerHTML =
+      '<span class="emo">'+info.emo+'</span>' +
+      '<span><span class="lv-name">'+info.name+'</span>' +
+      '<span class="lv-desc" style="display:block">'+info.desc+'</span></span>' +
+      '<span class="lv-best">BEST<br>'+getBest(info.lv)+'</span>';
+    b.onclick = ()=>{ selectedLevel = info.lv; buildTitle(); };
+    lg.appendChild(b);
+  });
+
+  const fg = document.getElementById('lifeGrid');
+  fg.innerHTML = '';
+  LIFE_INFO.forEach(info=>{
+    const b = document.createElement('button');
+    b.className = 'life-btn' + (info.n===selectedLives ? ' active' : '');
+    b.innerHTML = '<div class="hearts">'+info.hearts+'</div><div class="l-name">'+info.name+'</div>';
+    b.onclick = ()=>{ selectedLives = info.n; buildTitle(); };
+    fg.appendChild(b);
+  });
+}
+
+/* ---------- ゲーム開始 ---------- */
+function startGame(){
+  const pool = POOL[selectedLevel];
+  questions = shuffle(pool).slice(0,10).map(q=>{
+    const pairs = q.options.map((t,i)=>({t, ok:i===q.answer}));
+    const sh = shuffle(pairs);
+    return {
+      type:q.type, q:q.q, hint:q.hint,
+      options:sh.map(p=>p.t),
+      answer:sh.findIndex(p=>p.ok),
+      explanation:q.explanation, full:q.full
+    };
+  });
+  current = 0; score = 0; streak = 0; maxStreak = 0;
+  correctCount = 0; answeredCount = 0; log = [];
+  maxLives = selectedLives; lives = selectedLives;
+  document.getElementById('qTotal').textContent = questions.length;
+  show('quizScreen');
+  renderQuestion();
+}
+
+/* ---------- HUD ---------- */
+function updateHud(){
+  document.getElementById('hudScore').textContent = score;
+  document.getElementById('hudStreak').textContent = streak;
+  document.getElementById('hudRate').textContent =
+    answeredCount === 0 ? '-' : Math.round(correctCount/answeredCount*100) + '%';
+  let hearts = '';
+  for(let i=0;i<maxLives;i++) hearts += (i < lives ? '❤️' : '🖤');
+  document.getElementById('hudLives').textContent = hearts;
+  document.getElementById('progBar').style.width =
+    (current / questions.length * 100) + '%';
+}
+
+/* ---------- 問題表示 ---------- */
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById('qNum').textContent = current + 1;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qHint').textContent = '💡 ' + q.hint;
+  document.getElementById('feedbackArea').innerHTML = '';
+  document.getElementById('nextBtn').classList.add('hidden');
+
+  const area = document.getElementById('optionArea');
+  area.innerHTML = '';
+  q.options.forEach((opt,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = opt;
+    b.onclick = ()=> selectAnswer(i);
+    area.appendChild(b);
+  });
+  updateHud();
+}
+
+/* ---------- 解答処理 ---------- */
+function selectAnswer(idx){
+  const q = questions[current];
+  const isOk = (idx === q.answer);
+  const btns = document.querySelectorAll('#optionArea .opt');
+
+  btns.forEach((b,i)=>{
+    b.disabled = true;
+    if(i === q.answer){
+      b.classList.add('correct');
+      b.innerHTML = b.textContent + '<span class="mark">⭕️</span>';
+    } else if(i === idx){
+      b.classList.add('wrong');
+      b.innerHTML = b.textContent + '<span class="mark">❌</span>';
+    }
+  });
+
+  answeredCount++;
+  let gained = 0;
+  if(isOk){
+    correctCount++;
+    streak++;
+    if(streak > maxStreak) maxStreak = streak;
+    const bonus = streak >= 2 ? Math.min(streak * 10, 50) : 0;
+    gained = 100 + bonus;
+    score += gained;
+  } else {
+    streak = 0;
+    lives--;
+  }
+
+  log.push({
+    q:q.q, ok:isOk,
+    chosen:q.options[idx],
+    correct:q.options[q.answer],
+    full:q.full
+  });
+
+  const fa = document.getElementById('feedbackArea');
+  const bonusTxt = (isOk && gained > 100) ? '（+100pt ＆ 連続ボーナス +' + (gained-100) + 'pt）' : (isOk ? '（+100pt）' : '');
+  fa.innerHTML =
+    '<div class="feedback ' + (isOk ? 'ok' : 'ng') + '">' +
+      '<div class="fb-head">' + (isOk ? '⭕️ 正解！ ' + bonusTxt : '❌ ざんねん…　正解は「' + q.options[q.answer] + '」') + '</div>' +
+      '<div class="fb-body">' + q.explanation + '</div>' +
+      '<div class="fb-full">' + q.full + '</div>' +
+    '</div>';
+
+  updateHud();
+
+  // ⚠️ 自動遷移はしない。必ずボタンを押して進む。
+  const nb = document.getElementById('nextBtn');
+  nb.classList.remove('hidden');
+  if(lives <= 0){
+    nb.textContent = 'ゲームオーバーへ 💀';
+    nb.onclick = ()=> showGameOver();
+  } else {
+    nb.textContent = (current + 1 >= questions.length) ? '結果を見る 🏆' : '次の問題へ →';
+    nb.onclick = ()=> nextQuestion();
+  }
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= questions.length){
+    showResult();
+  } else {
+    renderQuestion();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+/* ---------- レビュー生成 ---------- */
+function buildReview(container){
+  container.innerHTML = '';
+  log.forEach((l,i)=>{
+    const d = document.createElement('div');
+    d.className = 'rv' + (l.ok ? '' : ' ng');
+    d.innerHTML =
+      '<div class="rv-q">' + (l.ok ? '⭕️' : '❌') + ' Q' + (i+1) + '　' + l.q + '</div>' +
+      '<div class="rv-a">正解：' + l.correct + (l.ok ? '' : '　／　あなたの答え：' + l.chosen) + '\n' + l.full + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- ゲームオーバー ---------- */
+function showGameOver(){
+  document.getElementById('goScore').textContent = score;
+  document.getElementById('goCorrect').textContent = correctCount;
+  document.getElementById('goReach').textContent = (current + 1) + '/' + questions.length;
+  buildReview(document.getElementById('goReview'));
+  if(score > getBest(selectedLevel)) setBest(selectedLevel, score);
+  show('gameoverScreen');
+}
+
+/* ---------- リザルト ---------- */
+function showResult(){
+  const rate = correctCount / questions.length;
+  let grade='C', cls='c', msg='';
+  if(rate >= 1)        { grade='S'; cls='s'; msg='全問正解！ 過去分詞マスター認定だ🏆'; }
+  else if(rate >= 0.8) { grade='A'; cls='a'; msg='すばらしい！ ほぼ完ぺきに使いこなせている✨'; }
+  else if(rate >= 0.6) { grade='B'; cls='b'; msg='いい調子！ まちがえた問題をもう一度確認しよう💪'; }
+  else                 { grade='C'; cls='c'; msg='まずは be動詞＋過去分詞（受動態）から復習しよう📖'; }
+
+  const g = document.getElementById('gradeText');
+  g.textContent = grade;
+  g.className = 'grade ' + cls;
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('rsScore').textContent = score;
+  document.getElementById('rsCorrect').textContent = correctCount + '/' + questions.length;
+  document.getElementById('rsStreak').textContent = maxStreak;
+
+  const nb = document.getElementById('newBestBox');
+  if(score > getBest(selectedLevel)){
+    setBest(selectedLevel, score);
+    nb.innerHTML = '<div class="newbest">🎉 ベストスコア更新！</div>';
+  } else {
+    nb.innerHTML = '<div style="font-size:.85rem;color:var(--muted);margin-bottom:14px">このレベルのベスト：' + getBest(selectedLevel) + 'pt</div>';
+  }
+
+  buildReview(document.getElementById('review'));
+  show('resultScreen');
+}
+
+/* ---------- イベント ---------- */
+document.getElementById('startBtn').onclick = startGame;
+document.getElementById('retryBtn').onclick = startGame;
+document.getElementById('goRetryBtn').onclick = startGame;
+document.getElementById('titleBtn').onclick = ()=>{ buildTitle(); show('titleScreen'); };
+document.getElementById('goTitleBtn').onclick = ()=>{ buildTitle(); show('titleScreen'); };
+
+buildTitle();
+</script>
+</body>
+</html>
